@@ -1,0 +1,17 @@
+7-Scenes example images
+
+The JPEG views in this folder were selected on 2026-12-24 from the
+VRRPI-Bench-V2 release at https://huggingface.co/datasets/kdeng03/VRRPI-Bench-V2.
+They originate from Microsoft Research's RGB-D Dataset 7-Scenes. The
+dataset viewer provides JPEG representations of the original frames.
+No further pixel edits were made for this page.
+
+These images are distributed for non-commercial research and teaching under
+the Microsoft Research License Agreement included as LICENSE.rtf. The
+license, including its warranty disclaimer and limitation of liability,
+applies to the images. Retain it and this notice when redistributing them.
+
+Original source
+https://www.microsoft.com/en-us/research/project/rgb-d-dataset-7-scenes/
+Please cite Shotton et al., Scene Coordinate Regression Forests for Camera
+Relocalization in RGB-D Images, CVPR 2013, when reporting results.

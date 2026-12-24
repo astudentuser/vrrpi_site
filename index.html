@@ -7,6 +7,7 @@
   <meta name="description" content="VRRPI-Bench and VRRPI-Diag: benchmarks for evaluating visual reasoning about relative camera motion across views.">
   <title>VRRPI Bench — Relative Camera Motion Reasoning</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="updates.css">
 </head>
 <body>
   <header class="topbar">
@@ -14,6 +15,8 @@
     <nav aria-label="Main navigation">
       <a href="#benchmarks">Benchmarks</a>
       <a href="#task">The task</a>
+      <a href="#examples">Examples</a>
+      <a href="#quiz">Try the quiz</a>
       <a href="#skr-id">Research</a>
       <a href="#resources">Resources</a>
     </nav>
@@ -31,7 +34,7 @@
           <a class="button button-light" href="https://github.com/kdeng03/lost-in-space">Code & evaluation <span aria-hidden="true">↗</span></a>
         </div>
         <div class="authors">Ken Deng · Yifu Qiu · Yoni Kasten · Shay B. Cohen · Yftah Ziser</div>
-        <div class="affiliations">University of Edinburgh · University of Oxford · NVIDIA Research · University of Groningen</div>
+        <div class="affiliations">University of Edinburgh · University of Oxford · NVIDIA Research</div>
       </div>
       <div class="hero-visual" aria-label="Illustration of two camera viewpoints around a shared scene">
         <div class="visual-label label-a"><span class="dot dot-blue"></span> SOURCE VIEW</div>
@@ -79,29 +82,29 @@
 
     <section class="proof-band">
       <div class="wrap proof-grid">
-        <div><span class="proof-value">0.91</span><span class="proof-label">Human performance</span></div>
-        <div><span class="proof-value">0.99</span><span class="proof-label">Specialised geometry</span></div>
-        <div><span class="proof-value proof-accent">0.66</span><span class="proof-label">Best VLM in the study</span></div>
-        <p>Strong models still struggle when spatial reasoning must connect two viewpoints.</p>
+        <div><span class="proof-value">0.92</span><span class="proof-label">Human macro F1</span></div>
+        <div><span class="proof-value">0.97</span><span class="proof-label">LoFTR · 7-Scenes</span></div>
+        <div><span class="proof-value proof-accent">0.64</span><span class="proof-label">GPT-5 · 7-Scenes</span></div>
+        <p>Macro F1 from Table 2. Human results use a mixed subset of both source datasets.</p>
       </div>
     </section>
 
     <section class="section wrap" id="benchmarks">
-      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE BENCHMARKS</div><h2>One task. Two ways<br>to measure it.</h2></div><p class="section-intro">Real RGB-D sequences make the evaluation grounded in camera geometry. The paired benchmarks measure end-to-end reasoning and pinpoint which motion cues break down.</p></div>
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE BENCHMARKS</div><h2>Combined motion<br>and individual axes.</h2></div><p class="section-intro">Both benchmarks ask a model to select a camera motion description from two RGB views. Bench combines translation and rotation. Diag isolates one motion component at a time.</p></div>
       <div class="benchmark-grid">
         <article class="benchmark-card bench-main">
           <div class="card-top"><span class="card-index">01</span><span class="pill">CORE BENCHMARK</span></div>
           <h3>VRRPI-Bench</h3>
-          <p>Visual Reasoning Relative Pose Identification evaluates whether a model can describe camera motion between two views of a shared scene. Motions combine translation and rotation, as they do in ordinary camera movement.</p>
+          <p><strong>Input</strong> Two RGB images centred on a shared object and two candidate descriptions. <strong>Output</strong> The index of the description matching the camera's combined translation and rotation. For example, choose between “move left while yawing right” and “move right while yawing left”.</p>
           <div class="tag-row"><span>Paired RGB-D frames</span><span>Object-centric motion</span><span>Verbalised labels</span></div>
           <a class="text-link" href="https://huggingface.co/datasets/kdeng03/VRRPI-Bench-V2">Browse the dataset <span aria-hidden="true">↗</span></a>
         </article>
         <article class="benchmark-card bench-diag">
           <div class="card-top"><span class="card-index">02</span><span class="pill pill-green">DIAGNOSTIC SET</span></div>
           <h3>VRRPI-Diag</h3>
-          <p>A controlled companion benchmark that isolates individual degrees of camera motion. It helps separate broad multi-view reasoning failures from specific difficulties with a motion axis.</p>
+          <p><strong>Input</strong> Two RGB images and two descriptions of opposite motion directions on one specified axis. <strong>Output</strong> The correct direction, such as “rotate left” or “rotate right” for yaw. The six components cover rotation and translation.</p>
           <div class="axis-chips"><span>Pitch</span><span>Yaw</span><span>Roll</span><span>Translate X</span><span>Translate Y</span><span>Translate Z</span></div>
-          <a class="text-link" href="https://huggingface.co/datasets/kdeng03/VRRPI-Diag">Explore the diagnostic set <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://huggingface.co/datasets/kdeng03/VRRPI-Diag-V1">Explore the diagnostic set <span aria-hidden="true">↗</span></a>
         </article>
       </div>
       <p class="source-note">Benchmarks are constructed from real RGB-D frames and camera poses from public 3D scene datasets. Access and use of each underlying source dataset remain subject to its own terms.</p>
@@ -109,7 +112,7 @@
 
     <section class="task-section" id="task">
       <div class="wrap task-layout">
-        <div class="task-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> WHAT IS BEING TESTED</div><h2>Spatial cues live<br>between the frames.</h2><p>A single image can reveal objects and layout. Relative camera pose asks for something different: compare the source and target views, track how the scene shifts, and infer the camera's change in position and orientation.</p><p>VRRPI turns that geometric change into a verbal classification task. A model sees the image pair and selects a motion description; the benchmark compares its answer with pose-derived ground truth.</p><div class="task-callout"><span>THE CENTRAL QUESTION</span><strong>Can the model keep its spatial reasoning consistent across viewpoints?</strong></div></div>
+        <div class="task-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> WHAT IS BEING TESTED</div><h2>Estimating motion<br>in 3D.</h2><p>Each image projects a three dimensional scene onto a flat image plane. Camera translation and rotation both change that projection, and depth affects how far objects appear to move.</p><p>To answer, a model must relate the two views and infer the camera's change in position and orientation. The benchmark converts the relative pose into a choice of verbal descriptions.</p><div class="task-callout"><span>WHY IT IS DIFFICULT</span><strong>Similar shifts in pixels can come from different 3D camera movements.</strong></div></div>
         <div class="task-steps">
           <div class="step"><span class="step-no">01</span><div><h3>Observe two views</h3><p>Source and target frames show the same environment from different camera poses.</p></div><span class="step-glyph">▧</span></div>
           <div class="step"><span class="step-no">02</span><div><h3>Infer the motion</h3><p>Reason about the joint translation and rotation that connect the views.</p></div><span class="step-glyph">⌁</span></div>
@@ -119,9 +122,42 @@
       </div>
     </section>
 
+    <section class="section wrap examples" id="examples">
+      <div class="section-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> DATASET EXAMPLES</div><h2>Real views from<br>VRRPI-Bench.</h2></div><p class="section-intro">Each pair comes from 7-Scenes. Compare the source and target views, then reveal the pose-derived answer.</p></div>
+      <div class="example-grid">
+        <article class="example-card">
+          <div class="pair"><figure><img src="assets/7-scenes/1041-source.jpg" alt="Source view of the 7-Scenes office"><figcaption>Source</figcaption></figure><figure><img src="assets/7-scenes/1041-target.jpg" alt="Target view of the 7-Scenes office"><figcaption>Target</figcaption></figure></div>
+          <p>7-Scenes · office · VRRPI-Bench sample 1041</p>
+          <details><summary>Reveal motion label</summary><p>Move right while yawing left</p></details>
+        </article>
+        <article class="example-card">
+          <div class="pair"><figure><img src="assets/7-scenes/1306-source.jpg" alt="Source view of the 7-Scenes pumpkin scene"><figcaption>Source</figcaption></figure><figure><img src="assets/7-scenes/1306-target.jpg" alt="Target view of the 7-Scenes pumpkin scene"><figcaption>Target</figcaption></figure></div>
+          <p>7-Scenes · pumpkin · VRRPI-Bench sample 1306</p>
+          <details><summary>Reveal motion label</summary><p>Move right while yawing left</p></details>
+        </article>
+      </div>
+      <p class="source-note">Images from the <a href="https://huggingface.co/datasets/kdeng03/VRRPI-Bench-V2">VRRPI-Bench release</a>, derived from Microsoft Research's 7-Scenes. JPEG views selected on 2026-12-24 and displayed without further image edits. Non-commercial use only under the <a href="assets/7-scenes/LICENSE.rtf">Microsoft Research license</a>. See the <a href="assets/7-scenes/NOTICE.txt">image notice</a>.</p>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="wrap quiz-layout">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> HUMAN QUIZ</div><h2>Can you identify<br>the motion?</h2><p>Try eight real image pairs from VRRPI-Bench. Choose the camera motion for each pair and see the answer immediately.</p><p class="source-note">This short quiz uses selected 7-Scenes pairs. Its accuracy is for practice and is not directly comparable to the study's macro F1 scores.</p></div>
+        <div class="quiz-panel" aria-live="polite">
+          <div id="quiz-start"><h3>Eight questions</h3><p>Look at both views before choosing a description.</p><button type="button" class="button button-dark" id="start-quiz">Start quiz</button></div>
+          <div id="quiz-question" hidden>
+            <div class="quiz-progress"><span id="quiz-count"></span><progress id="quiz-progress" max="8" value="0"></progress></div>
+            <div class="pair"><figure><img id="quiz-source" alt="Source camera view"><figcaption>Source</figcaption></figure><figure><img id="quiz-target" alt="Target camera view"><figcaption>Target</figcaption></figure></div>
+            <h3>How did the camera move?</h3><div id="quiz-choices" class="quiz-choices"></div>
+            <p id="quiz-feedback" role="status"></p><button type="button" class="button button-dark" id="next-question" hidden>Next question</button>
+          </div>
+          <div id="quiz-result" hidden><h3 id="quiz-score"></h3><p id="quiz-summary"></p><button type="button" class="button button-dark" id="restart-quiz">Play again</button></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section wrap findings">
       <div class="eyebrow"><span class="eyebrow-line"></span> WHY IT MATTERS</div>
-      <div class="findings-grid"><h2>A useful failure<br>is a measurable one.</h2><div class="finding-list">
+      <div class="findings-grid"><h2>What the study<br>found.</h2><div class="finding-list">
         <article><span class="finding-mark">↔</span><div><h3>Multi-view reasoning is the bottleneck</h3><p>VLMs can perform well on single-image spatial tasks, yet struggle when evidence must be integrated across views.</p></div></article>
         <article><span class="finding-mark">⟳</span><div><h3>View order should matter</h3><p>Reversing source and target should reverse the inferred motion. The study finds that model predictions are often inconsistent under this swap.</p></div></article>
         <article><span class="finding-mark">⌖</span><div><h3>Diagnostics localise the gap</h3><p>Isolated motion settings reveal particular difficulty with optical-axis motions, including roll and depth translation.</p></div></article>
@@ -131,7 +167,7 @@
     <section class="skr-section" id="skr-id">
       <div class="wrap skr-layout">
         <div class="skr-badge">A DATASET APPLICATION <span>RESEARCH SPOTLIGHT</span></div>
-        <div class="skr-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> BUILT ON THE VRRPI TASK</div><h2>They can see it<br>but not say it.</h2><p class="skr-subtitle">SKR-ID: Iterative Self Knowledge Re-expression for visual reasoning relative pose identification</p><p>SKR-ID uses randomly sampled, unannotated image pairs to adapt VLMs for VRRPI. It targets systematic answer biases with object-centric prompts and an iterative logit-ranking procedure, improving motion classification without annotated training examples.</p><div class="skr-metric"><div><strong>35.0–45.4%</strong><span>Baseline Macro-F1</span></div><b aria-hidden="true">→</b><div><strong class="metric-bright">53.7–58.0%</strong><span>After SKR-ID</span></div><small>Reported for open-source VLMs in the paper</small></div>
+        <div class="skr-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> BUILT ON THE VRRPI TASK</div><h2>They Can See It<br>but Not Say It.</h2><p class="skr-subtitle">SKR-ID · NeurIPS 2026 Oral</p><p class="skr-authors">Mengyu Wang · Ken Deng · Yftah Ziser · Shay B. Cohen · Tiejun Ma</p><p>SKR-ID uses randomly sampled, unannotated image pairs to adapt VLMs for VRRPI. It targets systematic answer biases with object-centric prompts and an iterative logit-ranking procedure, improving motion classification without annotated training examples.</p><div class="skr-metric"><div><strong>35.0–45.4%</strong><span>Baseline Macro-F1</span></div><b aria-hidden="true">→</b><div><strong class="metric-bright">53.7–58.0%</strong><span>After SKR-ID</span></div><small>Reported for open-source VLMs in the paper</small></div>
           <div class="button-row"><a class="button button-white" href="https://arxiv.org/abs/2611.10483">Read SKR-ID <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/astudentuser/Codes_of_SKR-ID">SKR-ID code <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="skr-diagram" aria-label="Illustration of iterative debiasing">
@@ -149,9 +185,11 @@
       <div class="section-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> GET STARTED</div><h2>Explore the data<br>and build on it.</h2></div><p class="section-intro">Read the benchmark paper, access the datasets, or reproduce the evaluation from the project repository.</p></div>
       <div class="resource-grid">
         <a class="resource-card" href="https://huggingface.co/datasets/kdeng03/VRRPI-Bench-V2"><span class="resource-type">DATASET · MAIN</span><strong>VRRPI-Bench</strong><span>Browse samples and dataset fields on Hugging Face.</span><b>Open dataset ↗</b></a>
-        <a class="resource-card" href="https://huggingface.co/datasets/kdeng03/VRRPI-Diag"><span class="resource-type">DATASET · DIAGNOSTIC</span><strong>VRRPI-Diag</strong><span>Inspect the degree-of-freedom diagnostic benchmark.</span><b>Open dataset ↗</b></a>
+        <a class="resource-card" href="https://huggingface.co/datasets/kdeng03/VRRPI-Diag-V1"><span class="resource-type">DATASET · DIAGNOSTIC</span><strong>VRRPI-Diag</strong><span>Inspect the degree-of-freedom diagnostic benchmark.</span><b>Open dataset ↗</b></a>
         <a class="resource-card" href="https://arxiv.org/abs/2601.22228"><span class="resource-type">PAPER · BENCHMARK</span><strong>Lost in Space?</strong><span>Vision-Language Models Struggle with Relative Camera Pose Estimation.</span><b>Read on arXiv ↗</b></a>
         <a class="resource-card" href="https://github.com/kdeng03/lost-in-space"><span class="resource-type">CODE · EVALUATION</span><strong>lost-in-space</strong><span>Benchmark preparation, evaluation scripts, and analysis.</span><b>View repository ↗</b></a>
+        <a class="resource-card" href="https://arxiv.org/abs/2611.10483"><span class="resource-type">PAPER · SKR-ID</span><strong>They Can See It but Not Say It</strong><span>Iterative Self Knowledge Re-expression for VRRPI.</span><b>Read on arXiv ↗</b></a>
+        <a class="resource-card" href="https://github.com/astudentuser/Codes_of_SKR-ID"><span class="resource-type">CODE · SKR-ID</span><strong>SKR-ID repository</strong><span>Code for adapting VLMs to the VRRPI task.</span><b>View repository ↗</b></a>
       </div>
       <div class="citation">
         <div><span class="resource-type">CITATION</span><p>If you use VRRPI-Bench or VRRPI-Diag, please cite the benchmark paper.</p></div>
@@ -162,12 +200,25 @@
   journal = {arXiv preprint arXiv:2601.22228},
   year    = {2026}
 }</code></pre>
-        <p class="skr-cite">For SKR-ID, see <a href="https://arxiv.org/abs/2611.10483">Wang et al. (2026), arXiv:2611.10483</a>.</p>
+        <p class="skr-cite">If you use VRRPI to develop or evaluate approaches such as SKR-ID, please cite the benchmark above. For SKR-ID, please also cite <a href="https://arxiv.org/abs/2611.10483">Wang et al. (2026)</a>.</p>
+        <button class="copy-button" id="copy-skr-citation" type="button">Copy SKR-ID BibTeX</button>
+        <pre id="skr-citation-text"><code>@article{wang2026see,
+  title   = {They Can See It but Not Say It: Iterative Self Knowledge Re-expression in Visual Reasoning Relative Pose Identification},
+  author  = {Wang, Mengyu and Deng, Ken and Ziser, Yftah and Cohen, Shay B. and Ma, Tiejun},
+  journal = {arXiv preprint arXiv:2611.10483},
+  year    = {2026}
+}</code></pre>
       </div>
+    </section>
+    <section class="acknowledgements wrap">
+      <h2>Acknowledgements</h2>
+      <p>VRRPI-Bench and VRRPI-Diag were derived from <a href="https://www.microsoft.com/en-us/research/project/rgb-d-dataset-7-scenes/">7-Scenes</a> and <a href="https://github.com/ScanNet/ScanNet">ScanNet</a>. VRRPI-Diag also uses <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a>. Each source dataset has its own terms of use.</p>
+      <p>The example images on this page come from 7-Scenes and are provided for non-commercial research and teaching under the <a href="assets/7-scenes/LICENSE.rtf">Microsoft Research License Agreement</a>. The images were selected from the Hugging Face benchmark release on 2026-12-24.</p>
     </section>
   </main>
 
   <footer class="footer"><div class="wrap footer-inner"><a class="wordmark" href="#top"><span class="mark">V</span> VRRPI <span class="wordmark-light">BENCH</span></a><p>Diagnosing spatial reasoning across views.</p><div><a href="https://arxiv.org/abs/2601.22228">Paper</a><a href="https://github.com/kdeng03/lost-in-space">GitHub</a><a href="https://huggingface.co/datasets/kdeng03/VRRPI-Bench-V2">Hugging Face</a></div></div><div class="wrap footer-note">The data project and SKR-ID are presented as related research contributions. Dataset access and use are governed by their respective terms.</div></footer>
+  <script src="quiz-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
