@@ -47,6 +47,9 @@ button.button { border: 0; cursor: pointer; font-family: var(--sans); }
 .field-label { display: block; font: 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .publication-authors ul { display: flex; flex-wrap: wrap; gap: 3px 12px; list-style: none; padding: 0; margin: 6px 0 0; }
 .publication-authors li { font-size: 15px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.publication-authors a { text-decoration: underline; text-decoration-color: #a8bdc7; text-underline-offset: 3px; }
+.publication-authors a:hover, .publication-authors a:focus-visible { color: var(--blue-dark); text-decoration-color: currentColor; }
+.publication-authors a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
 .publication-card sup, .publication-institutions sup { font-size: .7em; margin-left: 2px; }
 .publication-description { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 14px 0 18px; }
 .publication-card .button-row { margin-top: auto; }
